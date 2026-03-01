@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TEMPO — ISSUE NO.1</title>
+<link rel="stylesheet" type="text/css" href="./style.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;1,300&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="grid">
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-label">TEMPO — ISSUE NO.1</div>
+    <div class="ticker">
+      <div class="ticker-inner" id="ticker-text">
+        — TIME IS NOT REAL — TIME IS NOT REAL — TIME IS NOT REAL — TIME IS NOT REAL — TIME IS NOT REAL — TIME IS NOT REAL — TIME IS NOT REAL — TIME IS NOT REAL — TIME IS NOT REAL — TIME IS NOT REAL — TIME IS NOT REAL — TIME IS NOT REAL — 
+      </div>
+    </div>
+    <div class="header-date" id="date-display">—</div>
+  </div>
+
+  <!-- LEFT -->
+  <div class="col-left">
+    <div class="col-left-top">
+      <div class="label-vertical">EDITORIAL CLOCK</div>
+      <div class="seconds-bar">
+        <div class="seconds-label">current second</div>
+        <div class="bar-track"><div class="bar-fill" id="sec-bar"></div></div>
+        <div class="seconds-label">current minute</div>
+        <div class="bar-track"><div class="bar-fill" id="min-bar" style="background:var(--blue)"></div></div>
+        <div class="seconds-label">current hour</div>
+        <div class="bar-track"><div class="bar-fill" id="hour-bar" style="background:var(--yellow)"></div></div>
+      </div>
+    </div>
+    <div class="col-left-bottom">
+      <div class="stat-block">
+        <div class="stat-value" id="day-of-year">—</div>
+        <div class="stat-label">day of the year</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-value" id="week-of-year">—</div>
+        <div class="stat-label">week</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-value" id="days-left">—</div>
+        <div class="stat-label">days left</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CENTER -->
+  <div class="col-center">
+    <div class="h-lines" id="h-lines"></div>
+    <div class="bg-text">NOW</div>
+
+    <div class="big-time">
+      <span class="hours" id="hours">00</span>
+      <span class="minutes" id="minutes">00</span>
+      <span class="seconds-big" id="seconds-big">00 sec</span>
+    </div>
+
+    <div class="center-bottom">
+      <div class="tz-block" data-slot="0" onclick="openPicker(0)">
+        <div class="tz-edit-hint">click to edit</div>
+        <div class="tz-time" id="tz-time-0">—</div>
+        <div class="tz-name" id="tz-name-0">New York</div>
+      </div>
+      <div class="divider-cross">×</div>
+      <div class="tz-block" data-slot="1" onclick="openPicker(1)">
+        <div class="tz-edit-hint">click to edit</div>
+        <div class="tz-time" id="tz-time-1">—</div>
+        <div class="tz-name" id="tz-name-1">London</div>
+      </div>
+      <div class="divider-cross">×</div>
+      <div class="tz-block" data-slot="2" onclick="openPicker(2)">
+        <div class="tz-edit-hint">click to edit</div>
+        <div class="tz-time" id="tz-time-2">—</div>
+        <div class="tz-name" id="tz-name-2">Tokyo</div>
+      </div>
+    </div>
+
+  <!-- PICKER MODAL -->
+  <div id="picker-overlay" onclick="closePicker(event)">
+    <div id="picker-modal">
+      <div id="picker-header">
+        <span id="picker-title">SELECT CITY</span>
+        <button id="picker-close" onclick="closePicker(null)">×</button>
+      </div>
+      <div id="picker-search-row">
+        <input id="picker-search" type="text" placeholder="SEARCH..." autocomplete="off" oninput="filterCities(this.value)">
+      </div>
+      <div id="picker-grid"></div>
+    </div>
+  </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="col-right">
+    <div class="col-right-top">
+      <div class="label-vertical" style="transform:rotate(0deg); writing-mode:vertical-lr;">PROGRESS OF THE DAY</div>
+
+      <div>
+        <div class="progress-ring-container">
+          <div>
+            <svg width="80" height="80" viewBox="0 0 80 80">
+              <circle cx="40" cy="40" r="34" fill="none" stroke="var(--ink)" stroke-width="2" opacity="0.1"/>
+              <circle id="day-ring" cx="40" cy="40" r="34" fill="none" stroke="var(--red)" stroke-width="2"
+                stroke-dasharray="213.6" stroke-dashoffset="213.6" stroke-linecap="round"/>
+            </svg>
+            <div class="ring-label">day — <span id="day-pct">0</span>%</div>
+          </div>
+        </div>
+
+        <div class="progress-ring-container" style="margin-top:8px">
+          <div>
+            <svg width="60" height="60" viewBox="0 0 60 60">
+              <circle cx="30" cy="30" r="24" fill="none" stroke="var(--ink)" stroke-width="2" opacity="0.1"/>
+              <circle id="year-ring" cx="30" cy="30" r="24" fill="none" stroke="var(--blue)" stroke-width="2"
+                stroke-dasharray="150.8" stroke-dashoffset="150.8" stroke-linecap="round"/>
+            </svg>
+            <div class="ring-label">year — <span id="year-pct">0</span>%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-right-bottom">
+      <div class="quote" id="quote-text">
+        "Time flies over us, but leaves its shadow behind."
+      </div>
+      <div class="quote-author">— Nathaniel Hawthorne</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-block">
+      <span>São Paulo, BR</span>
+      <div class="pulse-dot"></div>
+    </div>
+    <div class="footer-block">
+      <span>GMT<span id="gmt-offset">−3</span></span>
+      <span id="unix-time">—</span>
+    </div>
+    <div class="footer-block">
+      <span id="day-name-full">—</span>
+      <span>TEMPO v1</span>
+    </div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

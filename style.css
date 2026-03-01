@@ -1,0 +1,569 @@
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0a0a08;
+    --paper: #f0ead6;
+    --red: #c1121f;
+    --yellow: #f9c74f;
+    --blue: #0077b6;
+    --border: 3px solid var(--ink);
+  }
+
+  html, body {
+    width: 100%; height: 100%;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Mono', monospace;
+    overflow: hidden;
+    cursor: crosshair;
+  }
+
+  /* GRAIN OVERLAY */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 999;
+    opacity: 0.6;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 3fr 1fr;
+    grid-template-rows: auto 1fr auto;
+    height: 100vh;
+    border: var(--border);
+  }
+
+  /* TOP HEADER BAR */
+  .header {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: stretch;
+    border-bottom: var(--border);
+    overflow: hidden;
+  }
+
+  .header-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(12px, 1.5vw, 18px);
+    letter-spacing: 0.3em;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    border-right: var(--border);
+    white-space: nowrap;
+    color: var(--ink);
+    opacity: 0.5;
+  }
+
+  .ticker {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    position: relative;
+  }
+
+  .ticker-inner {
+    white-space: nowrap;
+    font-size: clamp(11px, 1.3vw, 14px);
+    letter-spacing: 0.08em;
+    animation: ticker 30s linear infinite;
+    opacity: 0.7;
+  }
+
+  @keyframes ticker {
+    0% { transform: translateX(100vw); }
+    100% { transform: translateX(-100%); }
+  }
+
+  .header-date {
+    font-family: 'DM Mono', monospace;
+    font-size: clamp(10px, 1.2vw, 13px);
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    border-left: var(--border);
+    white-space: nowrap;
+    font-style: italic;
+  }
+
+  /* LEFT COLUMN */
+  .col-left {
+    border-right: var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .col-left-top {
+    padding: 20px 16px;
+    border-bottom: var(--border);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .label-vertical {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(11px, 1.4vw, 16px);
+    letter-spacing: 0.3em;
+    writing-mode: vertical-lr;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    opacity: 0.35;
+    align-self: flex-start;
+  }
+
+  .seconds-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .seconds-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    opacity: 0.4;
+    text-transform: uppercase;
+  }
+
+  .bar-track {
+    width: 100%;
+    height: 6px;
+    background: var(--ink);
+    opacity: 0.1;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    position: absolute;
+    left: 0; top: 0; height: 100%;
+    background: var(--red);
+    transition: width 0.5s ease;
+  }
+
+  .col-left-bottom {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .stat-block {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .stat-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(22px, 3vw, 36px);
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+
+  .stat-label {
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    opacity: 0.4;
+    text-transform: uppercase;
+  }
+
+  /* CENTER MAIN */
+  .col-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 20px;
+  }
+
+  .big-time {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(80px, 18vw, 240px);
+    line-height: 0.88;
+    letter-spacing: -0.02em;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .big-time .hours { display: block; }
+  .big-time .minutes { display: block; color: var(--red); }
+  .big-time .seconds-big {
+    display: block;
+    font-size: 0.22em;
+    letter-spacing: 0.4em;
+    color: var(--ink);
+    opacity: 0.3;
+    font-family: 'DM Mono', monospace;
+    font-weight: 300;
+    margin-top: 8px;
+  }
+
+  .center-bottom {
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    z-index: 2;
+  }
+
+  .tz-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 8px 16px;
+    border: var(--border);
+    cursor: pointer;
+    transition: background 0.15s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tz-block::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--ink);
+    transform: translateY(100%);
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .tz-block:hover::before { transform: translateY(0); }
+
+  .tz-block:hover .tz-time,
+  .tz-block:hover .tz-name { color: var(--paper); }
+
+  .tz-time {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(16px, 2vw, 24px);
+    letter-spacing: 0.05em;
+    position: relative; z-index: 1;
+    transition: color 0.2s;
+  }
+
+  .tz-name {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    opacity: 0.5;
+    text-transform: uppercase;
+    position: relative; z-index: 1;
+    transition: color 0.2s;
+  }
+
+  .divider-cross {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    opacity: 0.2;
+  }
+
+  /* DECORATIVE BG TEXT */
+  .bg-text {
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(120px, 22vw, 320px);
+    color: var(--ink);
+    opacity: 0.03;
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+    letter-spacing: -0.04em;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  /* RIGHT COLUMN */
+  .col-right {
+    border-left: var(--border);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .col-right-top {
+    flex: 1;
+    padding: 20px 16px;
+    border-bottom: var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .progress-ring-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 0;
+  }
+
+  .progress-ring-container svg {
+    transform: rotate(-90deg);
+  }
+
+  .ring-label {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    opacity: 0.4;
+    text-transform: uppercase;
+    text-align: center;
+    margin-top: 6px;
+  }
+
+  .col-right-bottom {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(11px, 1.3vw, 14px);
+    line-height: 1.6;
+    opacity: 0.6;
+  }
+
+  .quote-author {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    opacity: 0.35;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  /* BOTTOM BAR */
+  .footer {
+    grid-column: 1 / -1;
+    border-top: var(--border);
+    display: flex;
+    align-items: stretch;
+  }
+
+  .footer-block {
+    flex: 1;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: clamp(9px, 1vw, 12px);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.45;
+  }
+
+  .footer-block + .footer-block {
+    border-left: var(--border);
+  }
+
+  .pulse-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--red);
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.6); }
+  }
+
+  /* ACCENT STRIP */
+  .accent-strip {
+    grid-column: 1 / -1;
+    height: 4px;
+    background: linear-gradient(90deg, var(--red) 0%, var(--yellow) 40%, var(--blue) 70%, var(--ink) 100%);
+    display: none;
+  }
+
+  /* Animated lines */
+  .h-lines {
+    position: absolute;
+    inset: 0; z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .h-line {
+    position: absolute;
+    left: 0; right: 0;
+    height: 1px;
+    background: var(--ink);
+    opacity: 0.04;
+  }
+
+  /* Blinking colon */
+  .colon {
+    animation: blink 1s step-end infinite;
+    display: inline-block;
+    margin: 0 -4px;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  /* EDIT HINT */
+  .tz-edit-hint {
+    font-size: 8px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: opacity 0.2s;
+    position: relative; z-index: 1;
+    color: var(--paper);
+  }
+
+  .tz-block:hover .tz-edit-hint { opacity: 0.7; }
+
+  /* PICKER OVERLAY */
+  #picker-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(10,10,8,0.6);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(2px);
+  }
+
+  #picker-overlay.visible { display: flex; }
+
+  #picker-modal {
+    background: var(--paper);
+    border: var(--border);
+    width: min(480px, 90vw);
+    max-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 6px 6px 0 var(--ink);
+    animation: slideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  #picker-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border-bottom: var(--border);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  #picker-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.2em;
+  }
+
+  #picker-close {
+    background: none;
+    border: none;
+    color: var(--paper);
+    font-size: 24px;
+    cursor: pointer;
+    line-height: 1;
+    opacity: 0.6;
+    transition: opacity 0.15s;
+    font-family: 'Bebas Neue', sans-serif;
+  }
+
+  #picker-close:hover { opacity: 1; }
+
+  #picker-search-row {
+    padding: 12px 20px;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  #picker-search {
+    width: 100%;
+    background: none;
+    border: none;
+    border-bottom: 2px solid var(--ink);
+    outline: none;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.2em;
+    color: var(--ink);
+    padding: 4px 0;
+  }
+
+  #picker-search::placeholder { opacity: 0.3; }
+
+  #picker-grid {
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 0;
+  }
+
+  #picker-grid::-webkit-scrollbar { width: 4px; }
+  #picker-grid::-webkit-scrollbar-track { background: transparent; }
+  #picker-grid::-webkit-scrollbar-thumb { background: var(--ink); opacity: 0.3; }
+
+  .picker-city {
+    background: none;
+    border: none;
+    border-bottom: 1px solid rgba(10,10,8,0.1);
+    border-right: 1px solid rgba(10,10,8,0.1);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.12s;
+    gap: 8px;
+  }
+
+  .picker-city:nth-child(even) { border-right: none; }
+
+  .picker-city:hover { background: var(--ink); }
+  .picker-city:hover .pc-name,
+  .picker-city:hover .pc-time { color: var(--paper); }
+
+  .picker-city.active { background: var(--red); }
+  .picker-city.active .pc-name,
+  .picker-city.active .pc-time { color: var(--paper); }
+
+  .pc-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 15px;
+    letter-spacing: 0.1em;
+    color: var(--ink);
+    transition: color 0.12s;
+  }
+
+  .pc-time {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--ink);
+    opacity: 0.5;
+    transition: color 0.12s, opacity 0.12s;
+    white-space: nowrap;
+  }
+
+  .picker-city:hover .pc-time,
+  .picker-city.active .pc-time { opacity: 0.8; }
